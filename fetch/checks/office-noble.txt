@@ -10,4 +10,6 @@ graphviz | echo 'digraph{a->b}' | dot -Tpng > g.png && test -s g.png && dot -V
 wkhtmltopdf | wkhtmltopdf --version
 java 21 | "$(ls "$P"/usr/lib/jvm/*/bin/java | head -1)" -version
 libreoffice txt to pdf | printf 'hello' > t.txt && HOME=/tmp/lohome soffice --headless --convert-to pdf t.txt && test -s t.pdf && echo converted
+libreoffice version | soffice --version
+libreoffice docx to pdf (diagnostic log) | printf '# Hi\n\ntext\n' > a.md && pandoc a.md -o a.docx && SAL_LOG='+WARN+INFO.desktop-WARN.vcl' soffice --headless --norestore -env:UserInstallation=file:///tmp/lohome2/u --convert-to pdf a.docx > lo.log 2>&1; tail -40 lo.log; test -s a.pdf && echo converted
 libreoffice dangling links | n=$(find "$P/usr/lib/libreoffice" "$P/etc/libreoffice" -xtype l 2>/dev/null | tee /dev/stderr | wc -l); echo "$n dangling"; [ "$n" -eq 0 ]
