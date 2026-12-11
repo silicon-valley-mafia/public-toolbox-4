@@ -91,6 +91,19 @@ def fix_libreoffice_rc(prefix):
     """Ubuntu's LibreOffice rc files hard-code file:///usr/lib/libreoffice and
     file:///etc/libreoffice/registry; re-point them into PREFIX (else UNO throws DeploymentException)."""
     import glob
+    import shutil
+    # libreoffice-common's postinst (ucf) copies /usr/lib/libreoffice/share/.registry/main.xcd (and friends) to
+    # /etc/libreoffice/registry/; a plain unpack never runs postinst, so the registry stays empty and soffice aborts
+    # with NoSuchElementException (--version) / "Unspecified Application Error" (--convert-to).
+    src = prefix / "usr/lib/libreoffice/share/.registry"
+    dst = prefix / "etc/libreoffice/registry"
+    if src.is_dir():
+        for s in src.rglob("*"):
+            if s.is_file():
+                d = dst / s.relative_to(src)
+                if not d.exists():
+                    d.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(s, d)
     url = "file://" + str(prefix.resolve())
     for f in glob.glob(str(prefix / "usr/lib/libreoffice/program/*rc")) + glob.glob(str(prefix / "etc/libreoffice/*rc")):
         p = pathlib.Path(f)
