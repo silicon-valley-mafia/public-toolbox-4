@@ -23,7 +23,8 @@ Every set unpacked with `tools/unpack_debs.py` as a normal user into one prefix,
 | ffmpeg encode mp4 | PASS | t.mp4 2862 bytes |
 | gst-inspect | PASS | gst-inspect-1.0 version 1.24.2 |
 | gcc | PASS | gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
-| gcc compile + run | FAIL (1) | collect2: error: ld returned 1 exit status |
+| ld scripts point into the prefix | PASS | /tmp/tbx/usr/lib/x86_64-linux-gnu/libc.so |
+| gcc compile + run | PASS | gcc ok |
 | make | PASS | GNU Make 4.3 |
 | git | PASS | git version 2.43.0 |
 | curl | PASS | curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 zlib/1.3 brotli/1.1.0 zstd/1.5.5 libidn2/2.3.7 libpsl/0.21.2 (+libidn2/2.3.7) libssh/0.10.6/openssl/zlib nghttp2/1.59. |
