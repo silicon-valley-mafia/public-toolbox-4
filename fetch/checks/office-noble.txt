@@ -11,6 +11,7 @@ wkhtmltopdf | wkhtmltopdf --version
 java 21 | "$(ls "$P"/usr/lib/jvm/*/bin/java | head -1)" -version
 libreoffice txt to pdf | printf 'hello' > t.txt && HOME=/tmp/lohome soffice --headless --convert-to pdf t.txt && test -s t.pdf && echo converted
 libreoffice version | soffice --version
-diag lo rc files (always FAIL, read the output) | cd "$P/usr/lib/libreoffice/program" && for f in fundamentalrc bootstraprc sofficerc unorc; do printf '%s: ' "$f"; grep -v '^#' "$f" 2>&1 | grep -E 'BRAND|CONFIGURATION_LAYERS|URE_|UNO_|BUNDLED|USER' | tr '\n' ' '; echo; done; ls -la ../share 2>&1 | head -3; false
-diag lo registry (always FAIL, read the output) | ls -la "$P/usr/lib/libreoffice/share/registry" "$P/etc/libreoffice/registry" "$P/usr/lib/libreoffice/share/registry/res" 2>&1 | head -38; false
+libreoffice registry (main.xcd) | ls "$P/etc/libreoffice/registry"/*.xcd | wc -l | tee /dev/stderr | grep -qv '^0libreoffice dangling links | n=$(find "$P/usr/lib/libreoffice" "$P/etc/libreoffice" -xtype l 2>/dev/null | tee /dev/stderr | wc -l); echo "$n dangling"; [ "$n" -eq 0 ]
+ && echo xcd ok
+libreoffice docx to pdf | printf '# Hi\n\ntext\n' > a.md && pandoc a.md -o a.docx && soffice --headless --norestore -env:UserInstallation=file:///tmp/lohome2/u --convert-to pdf a.docx && test -s a.pdf && echo converted
 libreoffice dangling links | n=$(find "$P/usr/lib/libreoffice" "$P/etc/libreoffice" -xtype l 2>/dev/null | tee /dev/stderr | wc -l); echo "$n dangling"; [ "$n" -eq 0 ]
