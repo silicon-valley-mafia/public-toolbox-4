@@ -9,9 +9,9 @@ by a normal user: no apt, no dpkg, no root, no compiler. Index of all toolboxes:
 | `icarus-trixie` | Icarus Verilog **12.0** (`iverilog`, `vvp`) | >= 2.38 |
 | `icarus-bookworm` | Icarus Verilog **11.0** | >= 2.35 (tested on Ubuntu 22.04: the unpacker falls back to the system's libstdc++ when the bundled one is too new) |
 | `graphviz-bookworm` | Graphviz `dot`, `neato`, ... (SVG, PNG, PDF) | >= 2.35 |
-| `office-noble` | Ubuntu 24.04: **LibreOffice** 24.2 (Writer, Calc, Impress, Draw, python3-uno), pandoc, **poppler-utils**, qpdf, pdftk-java, wkhtmltopdf, Tesseract OCR (eng), ImageMagick, Graphviz, OpenJDK 21 JRE, PDFBox | >= 2.39 (checks `fetch/checks/office-noble.txt`) |
-| `texlive-noble` | Ubuntu 24.04: TeX Live 2023 (base, latex-base/recommended/extra, xetex, pictures, science, fonts-recommended, lang-greek), latexmk, lmodern, TeX Gyre (`tools/tex_env.sh`) | >= 2.39 |
-| `runtime-noble` | Ubuntu 24.04: ffmpeg + GStreamer, gcc/g++/make (gcc link still fails unpacked, see `debs/SMOKE-noble.md`), Python 3.12 dev/venv/pip, Xvfb, dev libraries (cairo, freetype, fontconfig, glib, X11, ...) | >= 2.39 |
+| `office-noble` | Ubuntu 24.04: **LibreOffice** 24.2 (Writer, Calc, Impress, Draw, python3-uno), pandoc, **poppler-utils**, qpdf, pdftk-java, wkhtmltopdf, Tesseract OCR (eng), ImageMagick, Graphviz, OpenJDK 21 JRE, PDFBox | built on 2.39; LibreOffice + poppler verified on 2.38 (Coach sandbox, 2026-12-11); see `debs/SMOKE-noble.md` |
+| `texlive-noble` | Ubuntu 24.04: TeX Live 2023 (base, latex-base/recommended/extra, xetex, pictures, science, fonts-recommended, lang-greek), latexmk, lmodern, TeX Gyre (`tools/tex_env.sh`) | built on 2.39; see `debs/SMOKE-noble.md` |
+| `runtime-noble` | Ubuntu 24.04: ffmpeg + GStreamer, gcc/g++/make (gcc link still fails unpacked, see `debs/SMOKE-noble.md`), Python 3.12 dev/venv/pip, Xvfb, dev libraries (cairo, freetype, fontconfig, glib, X11, ...) | built on 2.39; see `debs/SMOKE-noble.md` |
 | `fonts-noble` | Ubuntu 24.04 font packages (~190 families): Carlito/Caladea, Liberation, DejaVu, Noto CJK (+extra, split `.partNN`), Noto Color Emoji, Inter, FreeFont, WenQuanYi, ... + fontconfig | any |
 
 Tested results per Linux version: **[debs/COMPAT.md](debs/COMPAT.md)** (check yours with `ldd --version`).
