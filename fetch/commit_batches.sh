@@ -14,7 +14,7 @@ flush() {
   n=$((n+1)); git commit -q -m "$msg (part $n)"
   # Generated files (SMOKE.md, MANIFEST.txt): if another run pushed meanwhile, keep THIS run's copy.
   for i in 1 2 3; do
-    git pull -q --rebase -X theirs && git push -q && return 0
+    git pull -q --rebase --autostash -X theirs && git push -q && return 0
     git rebase --abort 2>/dev/null || true; sleep 10
   done
   return 1
