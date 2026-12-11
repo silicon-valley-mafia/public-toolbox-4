@@ -15,10 +15,12 @@ Every set unpacked with `tools/unpack_debs.py` as a normal user into one prefix,
 | wkhtmltopdf | PASS | wkhtmltopdf 0.12.6 |
 | java 21 | PASS | openjdk version "21.0.13.1" 2026-11-17 |
 | libreoffice txt to pdf | FAIL (1) | Unspecified Application Error |
+| libreoffice version | FAIL (134) | terminate called after throwing an instance of 'com::sun::star::container::NoSuchElementException' |
+| libreoffice docx to pdf (diagnostic log) | FAIL (1) | /tmp/tbx/usr/lib/libreoffice/program/soffice.bin(+0x10f5)[0x5556183360f5] |
 | libreoffice dangling links | PASS | 0 dangling |
 | ffmpeg | PASS | ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers |
 | ffmpeg encode mp4 | PASS | t.mp4 2862 bytes |
-| gst-inspect | FAIL (127) | sh: 1: gst-inspect-1.0: not found |
+| gst-inspect | PASS | gst-inspect-1.0 version 1.24.2 |
 | gcc | PASS | gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 |
 | gcc compile + run | FAIL (1) | collect2: error: ld returned 1 exit status |
 | make | PASS | GNU Make 4.3 |

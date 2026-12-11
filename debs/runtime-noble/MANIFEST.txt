@@ -1,4 +1,4 @@
-# runtime from Debian noble; requested: ffmpeg gstreamer1.0-libav gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad build-essential gcc g++ make pkg-config dpkg-dev patch binutils git curl wget zip unzip xz-utils bzip2 file bc xxd netcat-openbsd openssl gnupg xvfb xauth x11-xkb-utils xdg-utils libxml2-utils lp-solve python3-dev python3-venv python3-pip pipx libcairo2-dev libffi-dev zlib1g-dev libpng-dev libfreetype-dev libfontconfig-dev libbz2-dev libexpat1-dev uuid-dev libglib2.0-dev libx11-dev libxext-dev libxrender-dev libsm-dev libpixman-1-dev libbrotli-dev libpcre2-dev libnss3-tools timgm6mb-soundfont
+# runtime from Debian noble; requested: ffmpeg gstreamer1.0-libav gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-tools build-essential gcc g++ make pkg-config dpkg-dev patch binutils git curl wget zip unzip xz-utils bzip2 file bc xxd netcat-openbsd openssl gnupg xvfb xauth x11-xkb-utils xdg-utils libxml2-utils lp-solve python3-dev python3-venv python3-pip pipx libcairo2-dev libffi-dev zlib1g-dev libpng-dev libfreetype-dev libfontconfig-dev libbz2-dev libexpat1-dev uuid-dev libglib2.0-dev libx11-dev libxext-dev libxrender-dev libsm-dev libpixman-1-dev libbrotli-dev libpcre2-dev libnss3-tools timgm6mb-soundfont
 # sha256  bytes  file
 530d1991a87ffda50f35f9a6d23712ed04c10b742c3e434097840fed50b1eb4e      722560  adwaita-icon-theme_46.0-1_all.deb
 7e05959b067031468f21ae46c6653a6813f1dccd994ef12a0b5f75de0ed346b6        8674  at-spi2-common_2.52.0-1build1_all.deb
@@ -51,6 +51,7 @@ d369de05cf79c8436c35ed9d795049a21a9124e2c5d48a67fcbc241ec296042a      158436  gp
 56f47c2a6b390722416c962564da6ab5fc7315dcbaa653fe4457a8db6ed34ca6     3081180  gstreamer1.0-plugins-bad_1.24.2-1ubuntu4_amd64.deb
 80789297f745819e7d6bd286e8cae625925ded6444db9134eda420e1956c304e      721966  gstreamer1.0-plugins-base_1.24.2-1ubuntu0.8_amd64.deb
 5e50113948b45763611e618c5cd08f400d5eb4bd663b4d4815d791d6e49cc942     2236194  gstreamer1.0-plugins-good_1.24.2-1ubuntu1.11_amd64.deb
+77ac7d598a6128578a2393d0444c22a15f515f70e2c6b69214bf37d7c56bd9b0       67090  gstreamer1.0-tools_1.24.2-1ubuntu0.2_amd64.deb
 bd59cdd3d08524cfbf291efa5f9bed68916375e89476cc04ac5af515eb10e33c       51898  gtk-update-icon-cache_3.24.41-4ubuntu1.3_amd64.deb
 9000eb98868252261978ff49501c0ace3124cb369c395e9f5015ddc556fe2ba6        9976  hicolor-icon-theme_0.17-2_all.deb
 a9bb76c7eb926bd97e50455a79f266de826a246b2250e1ac4aebcda013dd51c7     1281812  humanity-icon-theme_0.6.16_all.deb
