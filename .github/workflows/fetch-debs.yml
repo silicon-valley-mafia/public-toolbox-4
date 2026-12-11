@@ -22,7 +22,7 @@ jobs:
     steps:
       - run: apt-get update -qq && apt-get install -y -qq --no-install-recommends git ca-certificates python3 >/dev/null
       - uses: actions/checkout@v5
-      - run: SUITE=${{ matrix.suite }} python3 fetch/fetch_debs.py
+      - run: SUITE=${{ matrix.suite }} SKIP_SETS='chatgpt-*' python3 fetch/fetch_debs.py
       - run: mkdir -p out && cp -r debs/*-${{ matrix.suite }} out/
       - uses: actions/upload-artifact@v5
         with:

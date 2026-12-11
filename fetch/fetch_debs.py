@@ -7,7 +7,7 @@ and non-library base tools - so it also runs on hosts that lack e.g. libexpat or
 have an older libstdc++ - plus lines starting with '+' (always shipped). Output: debs/<name>-<suite>/
 with the .deb files and MANIFEST.txt (sha256, bytes, file).
 """
-import hashlib, os, pathlib, re, subprocess
+import fnmatch, hashlib, os, pathlib, re, subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SUITE = os.environ["SUITE"]
@@ -19,6 +19,8 @@ SKIP = re.compile(r"^(libc6|libc-bin|libc-l10n|locales|debconf|debconf-2\.0|cdeb
                   r"diffutils|findutils|grep|sed|gzip|hostname|ncurses-base|ncurses-bin|debianutils)$")
 for req in sorted((ROOT / "fetch/requests").glob(os.environ.get("ONLY", "*") + f"@{SUITE}.txt")):
     name = req.stem.split("@")[0]
+    if os.environ.get("SKIP_SETS") and fnmatch.fnmatch(name, os.environ["SKIP_SETS"]):
+        continue
     lines = [l.split("#")[0].strip() for l in req.read_text().splitlines()]
     lines = [l for l in lines if l]
     always = [l[1:] for l in lines if l.startswith("+")]
