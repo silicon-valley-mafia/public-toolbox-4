@@ -14,10 +14,10 @@ Every set unpacked with `tools/unpack_debs.py` as a normal user into one prefix,
 | graphviz | PASS | dot - graphviz version 2.43.0 (0) |
 | wkhtmltopdf | PASS | wkhtmltopdf 0.12.6 |
 | java 21 | PASS | openjdk version "21.0.13.1" 2026-11-17 |
-| libreoffice txt to pdf | FAIL (1) | No fonts could be found on the system. |
+| libreoffice txt to pdf | PASS | javaldx: Could not find a Java Runtime Environment! |
 | libreoffice version | PASS | LibreOffice 24.2.7.2 420(Build:2) |
 | libreoffice registry (main.xcd) | PASS | 11 xcd files |
-| libreoffice docx to pdf | FAIL (134) | /tmp/tbx/usr/lib/libreoffice/program/soffice.bin(+0x10f5)[0x575bb4e9c0f5] |
+| libreoffice docx to pdf | PASS | javaldx: Could not find a Java Runtime Environment! |
 | libreoffice dangling links | PASS | 0 dangling |
 | ffmpeg | PASS | ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers |
 | ffmpeg encode mp4 | PASS | t.mp4 2862 bytes |
@@ -31,7 +31,7 @@ Every set unpacked with `tools/unpack_debs.py` as a normal user into one prefix,
 | Xvfb | PASS | Xvfb present |
 | python3.12 headers | PASS | Python.h ok |
 | font files | PASS | 142 |
-| font families | PASS | 0 |
+| font families | PASS | 120 |
 | pdftex | PASS | pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) |
 | xetex | PASS | XeTeX 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) |
 | luatex | PASS | This is LuaTeX, Version 1.17.0 (TeX Live 2023/Debian) |
