@@ -165,6 +165,27 @@ def prefer_host_libs(prefix, libs):
     return moved
 
 
+def fix_fontconfig(prefix):
+    """The unpacked etc/fonts/fonts.conf lists the HOST font dirs (/usr/share/fonts ...) and a relative conf.d include:
+    add the prefix font dir next to each host one and make the include absolute, so fontconfig (fc-list, LibreOffice,
+    ImageMagick ...) sees the fonts that came with the sets as well as the system's."""
+    fc = prefix / "etc/fonts/fonts.conf"
+    if not fc.is_file() or fc.is_symlink():
+        return False
+    text = fc.read_text(errors="surrogateescape")
+    if str(prefix) in text:
+        return False
+    new = text.replace("<dir>/usr/share/fonts</dir>",
+                       f"<dir>/usr/share/fonts</dir>\n\t<dir>{prefix}/usr/share/fonts</dir>")
+    new = new.replace("<dir>/usr/local/share/fonts</dir>",
+                      f"<dir>/usr/local/share/fonts</dir>\n\t<dir>{prefix}/usr/local/share/fonts</dir>")
+    new = new.replace('<include ignore_missing="yes">conf.d</include>',
+                      f'<include ignore_missing="yes">{prefix}/etc/fonts/conf.d</include>')
+    if new != text:
+        fc.write_text(new, errors="surrogateescape")
+    return new != text
+
+
 def wrappers(prefix):
     bindir = prefix / "bin"
     bindir.mkdir(exist_ok=True)
@@ -182,7 +203,7 @@ def wrappers(prefix):
                      f'export LD_LIBRARY_PATH="{libs}${{LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}}"\n'
                      f'export GVBINDIR="{gv}"\n'
                      f'export pandoc_datadir="{prefix}/usr/share/pandoc"\n'
-                     f'[ -e /etc/fonts/fonts.conf ] || export FONTCONFIG_FILE="{fc}"\n'
+                     (f'export FONTCONFIG_FILE="${{FONTCONFIG_FILE:-{fc}}}"\n' if fc.is_file() else "")
                      f'exec "{exe}" {extra} "$@"\n')
         w.chmod(w.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
         made.append(exe.name)
@@ -201,6 +222,7 @@ def main():
         extract(d, prefix)
     fix_links(prefix)
     fix_libreoffice_rc(prefix)
+    fix_fontconfig(prefix)
     libs = lib_dirs(prefix)
     moved = prefer_host_libs(prefix, libs)
     made = wrappers(prefix)
