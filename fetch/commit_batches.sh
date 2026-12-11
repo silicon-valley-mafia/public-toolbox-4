@@ -10,7 +10,7 @@ LIMIT=900000000; tot=0; n=0; list=$(mktemp)
 # 5 GB repo cap (owner rule 2026-12-12): repo size on GitHub + every new/changed file of this run must stay < 5 GB.
 # Same file name + size in several sets = one git blob: count it once (else a set copy looks 3x bigger than it is).
 add=$(git ls-files -z -o -m --exclude-standard -- "$@" | while IFS= read -r -d '' f; do
-        [ -f "$f" ] && printf '%s %s\n' "$(basename "$f")" "$(stat -c %s "$f")"; done | sort -u | awk '{s+=$2} END{print s+0}')
+        if [ -f "$f" ]; then printf '%s %s\n' "$(basename "$f")" "$(stat -c %s "$f")"; fi; done | sort -u | awk '{s+=$2} END{print s+0}')
 if [ -f fetch/size_cap.py ]; then
   python3 fetch/size_cap.py "$add" || { echo "5 GB repo cap: nothing pushed (see the error above)"; exit 1; }
 fi
