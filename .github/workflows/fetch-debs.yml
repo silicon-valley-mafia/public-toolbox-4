@@ -1,0 +1,98 @@
+# Fetch Debian package closures (fetch/requests/<name>@<suite>.txt), test the
+# root-free unpack on several Linux versions, write debs/COMPAT.md, split big
+# files into store/parts and commit. Public repo => free minutes.
+name: fetch-debs
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["fetch/requests/*@bookworm.txt", "fetch/requests/*@trixie.txt", "fetch/fetch_debs.py", "fetch/smoke.sh", "tools/unpack_debs.py", ".github/workflows/fetch-debs.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: fetch-debs
+  cancel-in-progress: false
+jobs:
+  fetch:
+    strategy:
+      matrix:
+        suite: [bookworm, trixie]
+    runs-on: ubuntu-latest
+    container: debian:${{ matrix.suite }}
+    steps:
+      - run: apt-get update -qq && apt-get install -y -qq --no-install-recommends git ca-certificates python3 >/dev/null
+      - uses: actions/checkout@v5
+      - run: SUITE=${{ matrix.suite }} python3 fetch/fetch_debs.py
+      - run: mkdir -p out && cp -r debs/*-${{ matrix.suite }} out/
+      - uses: actions/upload-artifact@v5
+        with:
+          name: debs-${{ matrix.suite }}
+          path: out
+  test:
+    needs: fetch
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["ubuntu:22.04", "ubuntu:24.04", "debian:bookworm-slim", "debian:trixie-slim", "python:3.12-slim"]
+    runs-on: ubuntu-latest
+    container: ${{ matrix.image }}
+    steps:
+      - run: command -v python3 >/dev/null || (apt-get update -qq && apt-get install -y -qq --no-install-recommends python3 >/dev/null)
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: debs-*
+          merge-multiple: true
+          path: debs
+      - name: Smoke every set
+        run: |
+          G=$(ldd --version 2>&1 | head -1 | grep -oE '[0-9]+\.[0-9]+$')
+          for s in debs/*-bookworm/ debs/*-trixie/; do sh fetch/smoke.sh "${s%/}"; done | grep '^RESULT' | tee r.txt
+          sed "s|^RESULT|${{ matrix.image }} glibc-$G|" r.txt > result.txt
+          cat result.txt >> "$GITHUB_STEP_SUMMARY"
+          echo "${{ matrix.image }}" | tr ':/' '__' > name.txt
+      - uses: actions/upload-artifact@v5
+        with:
+          name: result-${{ strategy.job-index }}
+          path: result.txt
+  commit:
+    needs: [fetch, test]
+    if: always() && needs.fetch.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: debs-*
+          merge-multiple: true
+          path: debs
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: result-*
+          path: results
+      - name: Compatibility table
+        run: |
+          {
+            echo "# Which set runs where (tested $(date -u +%F))"
+            echo
+            echo "Unpacked with tools/unpack_debs.py as a normal user (no root), then used once"
+            echo "(Icarus: compile + simulate a mux testbench with a VCD; Graphviz: dot to SVG and PNG)."
+            echo "Pick a set marked PASS for a system with the same or newer glibc (\`ldd --version\`)."
+            echo
+            echo "| test image | glibc | set | result | detail |"
+            echo "|---|---|---|---|---|"
+            cat results/*/result.txt | sort | awk '{img=$1; g=$2; set=$3; res=$4; $1=$2=$3=$4=""; sub(/^ +/,""); print "| " img " | " g " | " set " | " res " | " $0 " |"}'
+          } > debs/COMPAT.md
+          cat debs/COMPAT.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Size rule (every file < 100 MB)
+        run: python3 fetch/size_guard.py --fix debs && python3 fetch/size_guard.py --check .
+      - name: Store parts for files over 950,000 bytes
+        run: python3 fetch/store_parts.py $(find debs -path '*-bookworm/*.deb' -o -path '*-trixie/*.deb' | sort)
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add debs/*-bookworm debs/*-trixie debs/COMPAT.md store
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -q -m "fetch-debs: $(ls -d debs/*-bookworm debs/*-trixie | tr '\n' ' ')"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done; exit 1

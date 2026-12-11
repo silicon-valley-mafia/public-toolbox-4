@@ -1,0 +1,13 @@
+# name | command   ($P = unpack prefix, $R = repo root; run in an empty temp dir)
+pandoc | pandoc --version
+pandoc md to docx | printf '# Hi\n\ntext\n' > a.md && pandoc a.md -o a.docx && test -s a.docx && echo docx ok
+poppler pdftotext | pdftotext -v
+qpdf | qpdf --version
+tesseract | tesseract --version
+tesseract languages | TESSDATA_PREFIX="$(dirname "$(find "$P" -name eng.traineddata | head -1)")" tesseract --list-langs
+imagemagick | convert-im6.q16 -version
+graphviz | echo 'digraph{a->b}' | dot -Tpng > g.png && test -s g.png && dot -V
+wkhtmltopdf | wkhtmltopdf --version
+java 21 | "$(ls "$P"/usr/lib/jvm/*/bin/java | head -1)" -version
+libreoffice txt to pdf | printf 'hello' > t.txt && HOME=/tmp/lohome soffice --headless --convert-to pdf t.txt && test -s t.pdf && echo converted
+libreoffice dangling links | n=$(find "$P/usr/lib/libreoffice" "$P/etc/libreoffice" -xtype l 2>/dev/null | tee /dev/stderr | wc -l); echo "$n dangling"; [ "$n" -eq 0 ]

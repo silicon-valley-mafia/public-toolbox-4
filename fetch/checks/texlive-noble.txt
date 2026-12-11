@@ -1,0 +1,8 @@
+# name | command   ($P = unpack prefix, $R = repo root; run in an empty temp dir)
+pdftex | pdftex --version
+xetex | xetex --version
+luatex | luatex --version
+kpathsea | kpsewhich --version
+latexmk | latexmk -v
+tex_env.sh (file db + formats) | sh "$R/tools/tex_env.sh" "$P"
+pdflatex hello (formats built locally) | sh "$R/tools/tex_env.sh" "$P" >/tmp/texenv.log 2>&1; . /tmp/tbx-tex.env && printf '\\documentclass{article}\\usepackage{amsmath}\\begin{document}Hello $E=mc^2$\\end{document}\n' > h.tex && pdflatex -interaction=nonstopmode h.tex >/tmp/h.log 2>&1 && test -s h.pdf && echo "h.pdf $(wc -c < h.pdf) bytes" || { tail -5 /tmp/texenv.log; tail -5 /tmp/h.log; exit 1; }

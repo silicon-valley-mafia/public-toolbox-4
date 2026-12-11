@@ -1,0 +1,6 @@
+# Icarus Verilog 11 (Debian bookworm) - fallback for older glibc (2.36).
+iverilog
++libreadline8
++libtinfo6
++zlib1g
++libbz2-1.0

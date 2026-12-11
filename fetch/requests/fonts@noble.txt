@@ -1,0 +1,23 @@
+# claude.ai sandbox (Ubuntu 24.04) - the font packages behind its ~190 font families.
+fontconfig
+fonts-adf-gillius
+fonts-crosextra-caladea
+fonts-crosextra-carlito
+fonts-dejavu
+fonts-dejavu-extra
+fonts-freefont-ttf
+fonts-gfs-baskerville
+fonts-gfs-porson
+fonts-inter
+fonts-ipafont-gothic
+fonts-liberation
+fonts-liberation2
+fonts-liberation-sans-narrow
+fonts-noto-cjk
+fonts-noto-cjk-extra
+fonts-noto-color-emoji
+fonts-tlwg-loma-otf
+fonts-unifont
+fonts-wqy-zenhei
+xfonts-cyrillic
+xfonts-scalable

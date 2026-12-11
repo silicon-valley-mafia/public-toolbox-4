@@ -1,0 +1,2 @@
+# Graphviz (dot) for FSM / flow diagrams (Debian bookworm, glibc 2.36).
+graphviz

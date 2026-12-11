@@ -1,0 +1,28 @@
+# claude.ai sandbox (Ubuntu 24.04) - documents, PDF, OCR, images, diagrams, Java.
+# Package names taken from the sandbox's dpkg list (artifacts-5 claude.ai/sonnet-5.5-sandbox, 2026-12-11).
+libreoffice-writer
+libreoffice-calc
+libreoffice-impress
+libreoffice-draw
+libreoffice-java-common
+libreoffice-style-colibre
+python3-uno
+fonts-opensymbol
+pandoc
+poppler-utils
+qpdf
+pdftk-java
+wkhtmltopdf
+tesseract-ocr
+tesseract-ocr-eng
+tesseract-ocr-osd
+imagemagick
+graphviz
+hunspell-en-us
+openjdk-21-jre-headless
+default-jre-headless
+libpdfbox-java
+libfontbox-java
+libbcprov-java
+libcommons-lang3-java
+libcommons-logging-java

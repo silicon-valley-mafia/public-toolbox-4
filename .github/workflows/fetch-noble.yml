@@ -1,0 +1,44 @@
+# Ubuntu 24.04 (noble) package closures: fetch/requests/<name>@noble.txt -> debs/<name>-noble/.
+# Smoke-tested unpacked by a normal user (no root; checks in fetch/checks/*-noble.txt -> debs/SMOKE-noble.md),
+# < 100 MB file rule, committed in < 900 MB pushes. The Debian sets (bookworm/trixie) use fetch-debs.yml.
+name: fetch-noble
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["fetch/requests/*@noble.txt", "fetch/checks/*-noble.txt", "tools/tex_env.sh", ".github/workflows/fetch-noble.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: fetch-noble
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    container: ubuntu:noble
+    timeout-minutes: 180
+    steps:
+      - name: Base tools
+        run: apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends git ca-certificates python3 python3-pip curl xz-utils >/dev/null
+      - uses: actions/checkout@v5
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Fetch package closures (apt resolver against an empty system)
+        run: SUITE=noble RESOLVE=empty-status python3 fetch/fetch_debs.py
+      - name: zstandard wheels (unpack_debs.py reads Ubuntu's zstd packages without pip)
+        run: |
+          mkdir -p tools/wheels
+          for v in 3.10 3.11 3.12 3.13; do python3 -m pip download -q --no-deps --only-binary=:all: --python-version $v --platform manylinux2014_x86_64 -d tools/wheels zstandard; done
+          ls tools/wheels
+      - name: Smoke test as a normal user
+        run: |
+          useradd -m tester
+          chown -R tester "$GITHUB_WORKSPACE"
+          su tester -c "cd '$GITHUB_WORKSPACE' && SETS='*-noble' CHECKS='fetch/checks/*-noble.txt' SMOKE=SMOKE-noble.md sh fetch/smoke_checks.sh"
+          chown -R root "$GITHUB_WORKSPACE"
+          cat debs/SMOKE-noble.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Size rule (every file < 100 MB)
+        run: python3 fetch/size_guard.py --fix debs && python3 fetch/size_guard.py --check .
+      - name: Commit in < 900 MB pushes
+        run: |
+          du -sh debs/*-noble | tee -a "$GITHUB_STEP_SUMMARY"
+          bash fetch/commit_batches.sh "fetch-noble" debs/*-noble debs/SMOKE-noble.md tools/wheels

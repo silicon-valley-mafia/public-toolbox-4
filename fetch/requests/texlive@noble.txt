@@ -1,0 +1,21 @@
+# claude.ai sandbox (Ubuntu 24.04) - TeX Live as installed there (dpkg list, 2026-12-11).
+texlive-base
+texlive-binaries
+texlive-latex-base
+texlive-latex-recommended
+texlive-latex-extra
+texlive-fonts-recommended
+texlive-pictures
+texlive-plain-generic
+texlive-science
+texlive-xetex
+texlive-lang-greek
+latexmk
+lmodern
+fonts-lmodern
+fonts-texgyre
+tipa
+preview-latex-style
+t1utils
+teckit
+tex-common

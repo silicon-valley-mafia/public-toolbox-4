@@ -1,0 +1,6 @@
+# Icarus Verilog 12 (Debian trixie). '+' = always ship, even if the base image has it.
+iverilog
++libreadline8t64
++libtinfo6
++zlib1g
++libbz2-1.0

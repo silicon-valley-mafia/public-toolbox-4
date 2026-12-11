@@ -1,0 +1,14 @@
+# name | command   ($P = unpack prefix, $R = repo root; run in an empty temp dir)
+ffmpeg | ffmpeg -hide_banner -version
+ffmpeg encode mp4 | ffmpeg -hide_banner -loglevel error -f lavfi -i testsrc=duration=1:size=64x64:rate=10 -pix_fmt yuv420p -y t.mp4 && test -s t.mp4 && echo "t.mp4 $(wc -c < t.mp4) bytes"
+gst-inspect | gst-inspect-1.0 --version
+gcc | gcc --version
+gcc compile + run | printf '#include <stdio.h>\nint main(void){puts("gcc ok");return 0;}\n' > h.c && gcc -B"$P/usr/lib/x86_64-linux-gnu" -isystem "$P/usr/include" -isystem "$P/usr/include/x86_64-linux-gnu" -L"$P/usr/lib/x86_64-linux-gnu" h.c -o h && ./h
+make | make --version
+git | git --version
+curl | curl --version
+openssl | openssl version
+Xvfb | Xvfb -help >/dev/null 2>&1; test -x "$P/usr/bin/Xvfb" && echo "Xvfb present"
+python3.12 headers | test -f "$P/usr/include/python3.12/Python.h" && echo Python.h ok
+font files | find "$P/usr/share/fonts" -type f \( -name '*.tt[fc]' -o -name '*.otf' \) | wc -l
+font families | FONTCONFIG_FILE="$P/etc/fonts/fonts.conf" fc-list : family 2>/dev/null | sort -u | wc -l
