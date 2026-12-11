@@ -17,7 +17,7 @@ SKIP = re.compile(r"^(libc6|libc-bin|libc-l10n|locales|debconf|debconf-2\.0|cdeb
                   r"init-system-helpers|adduser|passwd|login|lsb-base|sysvinit-utils|install-info|ucf|"
                   r"util-linux|mount|systemd|systemd-sysv|systemd-dev|dbus|dbus-bin|dbus-daemon|dbus-system-bus-common|dbus-session-bus-common|dbus-user-session|procps|readline-common|"
                   r"diffutils|findutils|grep|sed|gzip|hostname|ncurses-base|ncurses-bin|debianutils)$")
-for req in sorted((ROOT / "fetch/requests").glob(f"*@{SUITE}.txt")):
+for req in sorted((ROOT / "fetch/requests").glob(os.environ.get("ONLY", "*") + f"@{SUITE}.txt")):
     name = req.stem.split("@")[0]
     lines = [l.split("#")[0].strip() for l in req.read_text().splitlines()]
     lines = [l for l in lines if l]
