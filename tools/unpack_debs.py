@@ -165,6 +165,32 @@ def prefer_host_libs(prefix, libs):
     return moved
 
 
+def fix_ld_scripts(prefix):
+    """libc.so, libm.so ... are GNU ld text scripts naming absolute host paths (e.g.
+    /usr/lib/x86_64-linux-gnu/libc_nonshared.a). Point each path that exists inside PREFIX there, so gcc links
+    against the unpacked libc-dev; paths missing from PREFIX stay as they are (the host copy)."""
+    import re
+    fixed = []
+    for d in (prefix / f"usr/lib/{ARCH}", prefix / f"lib/{ARCH}"):
+        if not d.is_dir():
+            continue
+        for p in d.glob("*.so"):
+            if p.is_symlink() or not p.is_file() or p.stat().st_size > 4096:
+                continue
+            head = p.read_bytes()[:4096]
+            if b"GNU ld script" not in head and b"GROUP" not in head and b"INPUT" not in head:
+                continue
+            text = head.decode("utf-8", "surrogateescape")
+            def repl(m):
+                path = m.group(0)
+                return str(prefix) + path if (prefix / path.lstrip("/")).exists() else path
+            new = re.sub(r"(?<![\w./-])/(?:usr/)?lib(?:64|32)?/[\w./+-]+", repl, text)
+            if new != text:
+                p.write_text(new, errors="surrogateescape")
+                fixed.append(p.name)
+    return fixed
+
+
 def fix_fontconfig(prefix):
     """The unpacked etc/fonts/fonts.conf lists the HOST font dirs (/usr/share/fonts ...) and a relative conf.d include:
     add the prefix font dir next to each host one and make the include absolute, so fontconfig (fc-list, LibreOffice,
@@ -223,6 +249,7 @@ def main():
     fix_links(prefix)
     fix_libreoffice_rc(prefix)
     fix_fontconfig(prefix)
+    fix_ld_scripts(prefix)
     libs = lib_dirs(prefix)
     moved = prefer_host_libs(prefix, libs)
     made = wrappers(prefix)

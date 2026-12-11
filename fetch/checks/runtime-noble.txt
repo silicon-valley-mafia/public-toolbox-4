@@ -3,6 +3,7 @@ ffmpeg | ffmpeg -hide_banner -version
 ffmpeg encode mp4 | ffmpeg -hide_banner -loglevel error -f lavfi -i testsrc=duration=1:size=64x64:rate=10 -pix_fmt yuv420p -y t.mp4 && test -s t.mp4 && echo "t.mp4 $(wc -c < t.mp4) bytes"
 gst-inspect | gst-inspect-1.0 --version
 gcc | gcc --version
+ld scripts point into the prefix | grep -l "$P" "$P/usr/lib/x86_64-linux-gnu/libc.so" && echo libc.so ok
 gcc compile + run | printf '#include <stdio.h>\nint main(void){puts("gcc ok");return 0;}\n' > h.c && gcc -B"$P/usr/lib/x86_64-linux-gnu" -isystem "$P/usr/include" -isystem "$P/usr/include/x86_64-linux-gnu" -L"$P/usr/lib/x86_64-linux-gnu" h.c -o h && ./h
 make | make --version
 git | git --version
