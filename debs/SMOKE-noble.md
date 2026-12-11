@@ -16,7 +16,8 @@ Every set unpacked with `tools/unpack_debs.py` as a normal user into one prefix,
 | java 21 | PASS | openjdk version "21.0.13.1" 2026-11-17 |
 | libreoffice txt to pdf | FAIL (1) | Unspecified Application Error |
 | libreoffice version | FAIL (134) | terminate called after throwing an instance of 'com::sun::star::container::NoSuchElementException' |
-| libreoffice docx to pdf (diagnostic log) | FAIL (1) | /tmp/tbx/usr/lib/libreoffice/program/soffice.bin(+0x10f5)[0x5556183360f5] |
+| diag lo rc files (always FAIL, read the output) | FAIL (1) | drwxr-xr-x  5 tester tester 4096 Sep 28 08:35 .. |
+| diag lo registry (always FAIL, read the output) | FAIL (1) | drwxr-xr-x 3 tester tester 4096 Dec 11 16:38 .. |
 | libreoffice dangling links | PASS | 0 dangling |
 | ffmpeg | PASS | ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers |
 | ffmpeg encode mp4 | PASS | t.mp4 2862 bytes |
