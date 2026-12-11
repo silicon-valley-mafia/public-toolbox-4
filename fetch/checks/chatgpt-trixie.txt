@@ -5,17 +5,17 @@ pandoc | pandoc --version
 tesseract | tesseract --version
 tesseract languages | TESSDATA_PREFIX="$(dirname "$(find "$P" -name eng.traineddata | head -1)")" tesseract --list-langs | wc -l
 graphviz | echo 'digraph{a->b}' | dot -Tpng > g.png && test -s g.png && dot -V
-chromium | chromium --headless --no-sandbox --disable-gpu --dump-dom 'data:text/html,<p>ok</p>' | grep -o ok
+chromium | "$P/usr/lib/chromium/chromium" --headless --no-sandbox --disable-gpu --dump-dom 'data:text/html,<p>ok</p>' | grep -o ok
 ffmpeg | ffmpeg -hide_banner -version
 sox | sox --version
 openscad | openscad --version
-gcc compile + run | printf '#include <stdio.h>\nint main(void){puts("gcc ok");return 0;}\n' > h.c && gcc h.c -o h && ./h
+gcc compile + run | printf '#include <stdio.h>\nint main(void){puts("gcc ok");return 0;}\n' > h.c && gcc -B"$P/usr/lib/x86_64-linux-gnu" -isystem "$P/usr/include" -isystem "$P/usr/include/x86_64-linux-gnu" -L"$P/usr/lib/x86_64-linux-gnu" h.c -o h && ./h
 cmake | cmake --version
 git | git --version
 ripgrep | rg --version
 java 21 | "$(ls "$P"/usr/lib/jvm/*/bin/java | head -1)" -version
 ruby | ruby --version
-php | php --version
-nginx | nginx -v
+php | php8.4 --version
+nginx | "$P/usr/sbin/nginx" -v
 xvfb | Xvfb -help 2>&1 | head -1
 fonts | fc-list | wc -l
