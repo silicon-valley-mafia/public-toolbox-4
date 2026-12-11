@@ -7,6 +7,13 @@ msg=$1; shift
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 LIMIT=900000000; tot=0; n=0; list=$(mktemp)
+# 5 GB repo cap (owner rule 2026-12-12): repo size on GitHub + every new/changed file of this run must stay < 5 GB.
+add=0
+while IFS= read -r -d '' f; do [ -f "$f" ] && add=$((add + $(stat -c %s "$f"))); done \
+  < <(git ls-files -z -o -m --exclude-standard -- "$@")
+if [ -f fetch/size_cap.py ]; then
+  python3 fetch/size_cap.py "$add" || { echo "5 GB repo cap: nothing pushed (see the error above)"; exit 1; }
+fi
 flush() {
   [ -s "$list" ] && git add -A --pathspec-from-file="$list" --pathspec-file-nul
   : > "$list"; tot=0
