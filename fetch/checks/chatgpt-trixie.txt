@@ -5,7 +5,7 @@ pandoc | pandoc --version
 tesseract | tesseract --version
 tesseract languages | TESSDATA_PREFIX="$(dirname "$(find "$P" -name eng.traineddata | head -1)")" tesseract --list-langs | wc -l
 graphviz | echo 'digraph{a->b}' | dot -Tpng > g.png && test -s g.png && dot -V
-chromium | "$P/usr/lib/chromium/chromium" --headless --no-sandbox --disable-gpu --dump-dom 'data:text/html,<p>ok</p>' | grep -o ok
+chromium | LD_LIBRARY_PATH="$P/usr/lib/x86_64-linux-gnu:$P/usr/lib/chromium" "$P/usr/lib/chromium/chromium" --headless --no-sandbox --disable-gpu --dump-dom 'data:text/html,<p>ok</p>' | grep -o ok
 ffmpeg | ffmpeg -hide_banner -version
 sox | sox --version
 openscad | openscad --version
