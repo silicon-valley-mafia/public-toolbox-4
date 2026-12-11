@@ -11,4 +11,4 @@ openssl | openssl version
 Xvfb | Xvfb -help >/dev/null 2>&1; test -x "$P/usr/bin/Xvfb" && echo "Xvfb present"
 python3.12 headers | test -f "$P/usr/include/python3.12/Python.h" && echo Python.h ok
 font files | find "$P/usr/share/fonts" -type f \( -name '*.tt[fc]' -o -name '*.otf' \) | wc -l
-font families | FONTCONFIG_FILE="$P/etc/fonts/fonts.conf" fc-list : family 2>/dev/null | sort -u | wc -l
+font families | n=$(FONTCONFIG_FILE="$P/etc/fonts/fonts.conf" fc-list : family 2>/dev/null | sort -u | wc -l); echo "$n"; [ "$n" -gt 0 ]

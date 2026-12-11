@@ -203,8 +203,8 @@ def wrappers(prefix):
                      f'export LD_LIBRARY_PATH="{libs}${{LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}}"\n'
                      f'export GVBINDIR="{gv}"\n'
                      f'export pandoc_datadir="{prefix}/usr/share/pandoc"\n'
-                     (f'export FONTCONFIG_FILE="${{FONTCONFIG_FILE:-{fc}}}"\n' if fc.is_file() else "")
-                     f'exec "{exe}" {extra} "$@"\n')
+                     + (f'export FONTCONFIG_FILE="${{FONTCONFIG_FILE:-{fc}}}"\n' if fc.is_file() else "")
+                     + f'exec "{exe}" {extra} "$@"\n')
         w.chmod(w.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
         made.append(exe.name)
     if (bindir / "dot").exists() and gv.is_dir():
