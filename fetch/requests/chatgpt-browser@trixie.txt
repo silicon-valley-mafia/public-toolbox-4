@@ -1,0 +1,2 @@
+# ChatGPT sandbox 2026-12-11 (trixie): Chromium 144.
+chromium

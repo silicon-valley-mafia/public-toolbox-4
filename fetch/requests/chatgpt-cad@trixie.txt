@@ -1,0 +1,3 @@
+# ChatGPT sandbox 2026-12-11 (trixie): CAD.
+openscad
+openscad-mcad

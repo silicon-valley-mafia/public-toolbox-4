@@ -1,0 +1,5 @@
+# ChatGPT sandbox 2026-12-11 (trixie): web servers + process supervisor + Firebird tools.
+nginx
+apache2
+supervisor
+firebird4.0-utils

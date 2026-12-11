@@ -1,0 +1,53 @@
+# ChatGPT sandbox Debian 13 (trixie) sets: fetch/requests/chatgpt-*@trixie.txt -> debs/chatgpt-*-trixie/.
+# Owner rule 2026-12-12: only files UNDER 100 MB are stored - bigger .debs are dropped and listed in
+# debs/SKIPPED-chatgpt-trixie.md. Not mirrored on purpose: kernel image/headers, systemd/init, apt/dpkg (base system).
+# Smoke-tested unpacked by a normal user -> debs/SMOKE-chatgpt-trixie.md.
+name: fetch-chatgpt-trixie
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["fetch/requests/chatgpt-*@trixie.txt", "fetch/checks/chatgpt-trixie.txt", ".github/workflows/fetch-chatgpt-trixie.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: fetch-chatgpt-trixie
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    timeout-minutes: 240
+    steps:
+      - name: Base tools
+        run: apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends git ca-certificates python3 python3-zstandard xz-utils >/dev/null
+      - uses: actions/checkout@v5
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Fetch every set (one failing set does not stop the others)
+        run: |
+          : > /tmp/fetch.txt
+          for f in fetch/requests/chatgpt-*@trixie.txt; do
+            s=$(basename "$f" @trixie.txt)
+            if SUITE=trixie RESOLVE=empty-status ONLY="$s" python3 fetch/fetch_debs.py > /tmp/one.log 2>&1; then tail -1 /tmp/one.log | tee -a /tmp/fetch.txt
+            else echo "$s: FAILED - $(tail -3 /tmp/one.log | tr '\n' ' ')" | tee -a /tmp/fetch.txt; fi
+          done
+          cat /tmp/fetch.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Only files under 100 MB (drop and list bigger ones)
+        run: |
+          O=debs/SKIPPED-chatgpt-trixie.md
+          { echo "# ChatGPT trixie sets - files not stored (>= 100,000,000 bytes, owner rule 2026-12-12)"; echo; } > $O
+          find debs/chatgpt-*-trixie -type f -size +99999999c -printf '%s %p\n' | while read -r s p; do echo "- \`$p\` - $s bytes" >> $O; rm -f "$p"; done
+          grep -q '^- ' $O || echo "none" >> $O
+          cat $O >> "$GITHUB_STEP_SUMMARY"
+          python3 fetch/size_guard.py --check .
+      - name: Smoke test as a normal user
+        run: |
+          useradd -m tester
+          chown -R tester "$GITHUB_WORKSPACE"
+          su tester -c "cd '$GITHUB_WORKSPACE' && SETS='chatgpt-*-trixie' CHECKS='fetch/checks/chatgpt-trixie.txt' SMOKE=SMOKE-chatgpt-trixie.md sh fetch/smoke_checks.sh"
+          chown -R root "$GITHUB_WORKSPACE"
+          cat debs/SMOKE-chatgpt-trixie.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit in < 900 MB pushes
+        run: |
+          du -sh debs/chatgpt-*-trixie | tee -a "$GITHUB_STEP_SUMMARY"
+          bash fetch/commit_batches.sh "fetch-chatgpt-trixie" debs

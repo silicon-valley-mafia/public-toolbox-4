@@ -1,0 +1,2 @@
+# ChatGPT sandbox 2026-12-11 (trixie): every Tesseract language + script pack (tesseract-ocr-all).
+tesseract-ocr-all

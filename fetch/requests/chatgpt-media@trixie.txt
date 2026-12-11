@@ -1,0 +1,16 @@
+# ChatGPT sandbox 2026-12-11 (trixie): audio / video.
+ffmpeg
+sox
+libsox-fmt-mp3
+lame
+flac
+espeak
+gstreamer1.0-libav
+gstreamer1.0-plugins-bad
+gstreamer1.0-plugins-base
+gstreamer1.0-plugins-good
+gstreamer1.0-plugins-ugly
+timgm6mb-soundfont
+pocketsphinx-en-us
+python3-pyaudio
+libportaudio2

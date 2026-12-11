@@ -1,0 +1,15 @@
+# ChatGPT sandbox 2026-12-11 (trixie): virtual display / VNC / window manager / screenshots.
+xvfb
+x11vnc
+websockify
+openbox
+picom
+scrot
+wmctrl
+x11-utils
+xauth
+xdg-utils
+gnome-screenshot
+inotify-tools
+xserver-xorg-video-dummy
+dbus-x11

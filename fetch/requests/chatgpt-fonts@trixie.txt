@@ -1,0 +1,19 @@
+# ChatGPT sandbox 2026-12-11 (trixie): fonts.
+fontconfig
+fonts-croscore
+fonts-crosextra-caladea
+fonts-crosextra-carlito
+fonts-dejavu
+fonts-dejavu-extra
+fonts-lato
+fonts-liberation
+fonts-liberation-sans-narrow
+fonts-linuxlibertine
+fonts-noto
+fonts-noto-cjk
+fonts-noto-color-emoji
+fonts-noto-extra
+fonts-opensymbol
+fonts-sil-gentium
+fonts-sil-gentium-basic
+fonts-urw-base35

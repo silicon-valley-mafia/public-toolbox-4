@@ -1,0 +1,10 @@
+# ChatGPT sandbox 2026-12-11 (trixie): Java 21, Ruby 3.3, PHP 8.4, Tcl/Tk.
+openjdk-21-jdk
+default-jre
+ant
+ruby-full
+rake
+php
+php8.4-cli
+tcl
+tk
